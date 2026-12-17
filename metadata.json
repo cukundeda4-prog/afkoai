@@ -1,0 +1,6 @@
+{
+  "name": "Afko Bot AI",
+  "description": "A clean bilingual (Bosnian and English) voice assistant powered by Gemini.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

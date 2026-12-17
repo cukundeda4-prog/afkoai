@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#090d1e" />
+    <title>Afko Bot AI</title>
+    <meta name="description" content="A clean bilingual (Bosnian and English) voice assistant powered by Gemini." />
+    <meta property="og:title" content="Afko Bot AI" />
+    <meta property="og:description" content="Hold to speak in Bosnian or English and hear natural voice answers." />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1228'/%3E%3Cstop offset='100%25' stop-color='%231c1338'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%2322d3ee' stroke-width='3' opacity='0.4'/%3E%3Crect x='27' y='18' width='10' height='18' rx='5' fill='%2322d3ee'/%3E%3Cpath d='M21 31a11 11 0 0 0 22 0M32 42v6M26 48h12' fill='none' stroke='%2322d3ee' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <h1 class="brand-title">Afko Bot AI</h1>
+        </div>
+
+        <div class="header-controls">
+          <div class="lang-toggle" role="group" aria-label="Language selection">
+            <button type="button" class="lang-btn" id="lang-bs" data-lang="bs" aria-pressed="false">
+              BS
+            </button>
+            <button type="button" class="lang-btn is-active" id="lang-en" data-lang="en" aria-pressed="true">
+              EN
+            </button>
+          </div>
+
+          <button type="button" class="clear-btn" id="clear-btn" disabled>
+            Clear
+          </button>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <section class="chat-panel" aria-label="Conversation history">
+          <div class="chat-history" id="chat-history">
+            <div class="chat-empty" id="chat-empty">
+              <p class="chat-empty-title" id="empty-title">Ready when you are</p>
+              <p class="chat-empty-sub" id="empty-sub">
+                Hold the microphone button below, say something in Bosnian or English, and release to hear my reply.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <div class="error-banner" id="error-banner" role="alert" hidden>
+          <span class="error-text" id="error-text"></span>
+          <button type="button" class="error-close" id="error-close" aria-label="Dismiss error">
+            &times;
+          </button>
+        </div>
+
+        <section class="control-dock" aria-label="Voice controls">
+          <div class="status-card" id="status-card" aria-live="polite">
+            <div class="status-label" id="status-label">Hold microphone to speak</div>
+            <p class="transcript-text is-placeholder" id="transcript-text">
+              Your words will appear here as you speak...
+            </p>
+          </div>
+
+          <div class="mic-stage">
+            <div class="mic-wrapper state-idle" id="mic-wrapper">
+              <span class="pulse-ring pulse-ring-1" aria-hidden="true"></span>
+              <span class="pulse-ring pulse-ring-2" aria-hidden="true"></span>
+
+              <button
+                type="button"
+                class="mic-btn"
+                id="mic-btn"
+                aria-label="Hold to speak"
+              >
+                <svg
+                  class="mic-icon"
+                  viewBox="0 0 24 24"
+                  width="38"
+                  height="38"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+                  <path d="M5 10v2a7 7 0 0 0 14 0v-2"></path>
+                  <line x1="12" y1="19" x2="12" y2="22"></line>
+                  <line x1="8" y1="22" x2="16" y2="22"></line>
+                </svg>
+
+                <span class="thinking-dots" aria-hidden="true">
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                </span>
+
+                <span class="wave-bars" aria-hidden="true">
+                  <span class="bar"></span>
+                  <span class="bar"></span>
+                  <span class="bar"></span>
+                  <span class="bar"></span>
+                  <span class="bar"></span>
+                </span>
+              </button>
+            </div>
+
+            <div class="mic-actions">
+              <span class="mic-hint" id="mic-hint">Hold to speak</span>
+              <button type="button" class="stop-btn" id="stop-btn" hidden>
+                Stop speaking
+              </button>
+            </div>
+          </div>
+
+          <form class="fallback-form" id="fallback-form" hidden>
+            <p class="fallback-note" id="fallback-note">
+              Voice input is not supported in this browser. Type your message instead:
+            </p>
+            <div class="fallback-row">
+              <input
+                type="text"
+                class="fallback-input"
+                id="fallback-input"
+                placeholder="Type in Bosnian or English..."
+                autocomplete="off"
+                maxlength="400"
+              />
+              <button type="submit" class="fallback-send" id="fallback-send">
+                Send
+              </button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

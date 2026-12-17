@@ -1,11 +1,25 @@
-<div align="center">
+# Afko Bot AI
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+A zero-build, bilingual (Bosnian & English) voice assistant built with plain HTML, CSS, vanilla JavaScript, and Vercel serverless functions powered by Gemini.
 
-  <h1>Built with AI Studio</h2>
+## File Structure
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- `/index.html` — Single-screen interface
+- `/style.css` — Mobile-first dark glassmorphism styles
+- `/app.js` — ES2017 client logic (SpeechRecognition, audio unlock, WAV playback, speechSynthesis fallback)
+- `/api/chat.js` — Serverless function calling Gemini for short conversational replies
+- `/api/tts.js` — Serverless function calling Gemini TTS and returning `audio/wav`
+- `/README.md` — Deployment guide
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Deploy to Vercel
 
-</div>
+1. **Upload to GitHub**: Push these files to a new GitHub repository.
+2. **Import into Vercel**: In the Vercel dashboard, click **Add New... > Project** and import your GitHub repository.
+3. **Configure Project**:
+   - **Framework Preset**: `Other`
+   - **Build Command**: leave empty (no build step required)
+   - **Output Directory**: leave empty / default
+4. **Add Environment Variable**:
+   - Go to **Project Settings > Environment Variables**.
+   - Add `GEMINI_API_KEY` with your Gemini API key.
+5. **Redeploy**: Trigger a redeploy (or push a commit) so the serverless functions pick up `GEMINI_API_KEY`.
